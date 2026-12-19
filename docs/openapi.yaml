@@ -1,0 +1,2073 @@
+openapi: 3.1.0
+info:
+    title: Anuku QRIS Automation API
+    description: Automated static QRIS payment reconciliation backend with unique payment nominal allocation, Android notification event ingestion, and webhook callbacks.
+    version: 0.4.0
+paths:
+    /admin/api-keys:
+        get:
+            tags:
+                - API Keys
+            summary: List API Keys
+            description: Returns all generated API keys without raw secrets.
+            operationId: admin-list-api-keys
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ListAPIKeysResponseBody'
+                default:
+                    description: Error
+                    content:
+                        application/problem+json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorModel'
+        post:
+            tags:
+                - API Keys
+            summary: Create API Key
+            description: Generates a new API Key for external client integration.
+            operationId: admin-create-api-key
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CreateAPIKeyRequestBody'
+                required: true
+            responses:
+                "201":
+                    description: Created
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/CreateAPIKeyResponseBody'
+                default:
+                    description: Error
+                    content:
+                        application/problem+json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorModel'
+    /admin/api-keys/{id}:
+        delete:
+            tags:
+                - API Keys
+            summary: Revoke API Key
+            description: Revokes an API key so it cannot be used anymore.
+            operationId: admin-revoke-api-key
+            parameters:
+                - name: id
+                  in: path
+                  description: API Key UUID
+                  required: true
+                  schema:
+                    type: string
+                    description: API Key UUID
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/StandardResponseBody'
+                default:
+                    description: Error
+                    content:
+                        application/problem+json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorModel'
+    /admin/devices:
+        get:
+            tags:
+                - Device Management
+            summary: List Devices
+            description: Lists all paired Android listener devices.
+            operationId: admin-list-devices
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ListDevicesResponseBody'
+                default:
+                    description: Error
+                    content:
+                        application/problem+json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorModel'
+    /admin/devices/{id}/revoke:
+        post:
+            tags:
+                - Device Management
+            summary: Revoke Device
+            description: Revokes a paired device permanently.
+            operationId: admin-revoke-device
+            parameters:
+                - name: id
+                  in: path
+                  description: Device UUID
+                  required: true
+                  schema:
+                    type: string
+                    description: Device UUID
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/StandardResponseBody'
+                default:
+                    description: Error
+                    content:
+                        application/problem+json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorModel'
+    /admin/devices/pairing-code:
+        post:
+            tags:
+                - Device Management
+            summary: Generate Device Pairing Code
+            description: Generates a short-lived 6-digit code to pair an Android Notification Listener app.
+            operationId: admin-generate-pairing-code
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/GenPairingCodeRequestBody'
+                required: true
+            responses:
+                "201":
+                    description: Created
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/PairingCodeResponseBody'
+                default:
+                    description: Error
+                    content:
+                        application/problem+json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorModel'
+    /admin/events/{id}/review:
+        post:
+            tags:
+                - Payment Reconciliation
+            summary: Review Payment Event
+            description: Manually confirms an unmatched or ambiguous payment event to an invoice, or rejects it.
+            operationId: admin-review-payment-event
+            parameters:
+                - name: id
+                  in: path
+                  description: Payment Event UUID
+                  required: true
+                  schema:
+                    type: string
+                    description: Payment Event UUID
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/ReviewEventRequestBody'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/StandardResponseBody'
+                default:
+                    description: Error
+                    content:
+                        application/problem+json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorModel'
+    /admin/invoices:
+        get:
+            tags:
+                - Invoices
+            summary: Admin List Invoices
+            description: Full listing of invoices for administrative dashboard.
+            operationId: admin-list-invoices
+            parameters:
+                - name: status
+                  in: query
+                  description: 'Filter status: PENDING, PAID, EXPIRED, CANCELLED, LATE_PAYMENT_REVIEW'
+                  explode: false
+                  schema:
+                    type: string
+                    description: 'Filter status: PENDING, PAID, EXPIRED, CANCELLED, LATE_PAYMENT_REVIEW'
+                - name: limit
+                  in: query
+                  description: Number of items per page
+                  explode: false
+                  schema:
+                    type: integer
+                    description: Number of items per page
+                    format: int64
+                    default: 20
+                - name: offset
+                  in: query
+                  description: Offset
+                  explode: false
+                  schema:
+                    type: integer
+                    description: Offset
+                    format: int64
+                    default: 0
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ListInvoicesResponseBody'
+                default:
+                    description: Error
+                    content:
+                        application/problem+json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorModel'
+    /admin/payment-events:
+        get:
+            tags:
+                - Payment Reconciliation
+            summary: List Payment Events
+            description: Lists payment events captured by listeners.
+            operationId: admin-list-payment-events
+            parameters:
+                - name: status
+                  in: query
+                  description: 'Status: RECEIVED, MATCHED, UNMATCHED, AMBIGUOUS, LATE_PAYMENT_REVIEW, REJECTED, DUPLICATE'
+                  explode: false
+                  schema:
+                    type: string
+                    description: 'Status: RECEIVED, MATCHED, UNMATCHED, AMBIGUOUS, LATE_PAYMENT_REVIEW, REJECTED, DUPLICATE'
+                - name: limit
+                  in: query
+                  description: Limit
+                  explode: false
+                  schema:
+                    type: integer
+                    description: Limit
+                    format: int64
+                    default: 20
+                - name: offset
+                  in: query
+                  description: Offset
+                  explode: false
+                  schema:
+                    type: integer
+                    description: Offset
+                    format: int64
+                    default: 0
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ListEventsResponseBody'
+                default:
+                    description: Error
+                    content:
+                        application/problem+json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorModel'
+    /admin/qris:
+        get:
+            tags:
+                - QRIS Profile
+            summary: List QRIS Profiles
+            description: Retrieves all registered QRIS profiles.
+            operationId: admin-list-qris
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ListQRISResponseBody'
+                default:
+                    description: Error
+                    content:
+                        application/problem+json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorModel'
+        post:
+            tags:
+                - QRIS Profile
+            summary: Create QRIS Profile
+            description: Registers a new static QRIS profile with optional base64 QR image.
+            operationId: admin-create-qris
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CreateQRISRequestBody'
+                required: true
+            responses:
+                "201":
+                    description: Created
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/QRISResponseBody'
+                default:
+                    description: Error
+                    content:
+                        application/problem+json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorModel'
+    /admin/qris/{id}/activate:
+        put:
+            tags:
+                - QRIS Profile
+            summary: Activate QRIS Profile
+            description: Sets the specified QRIS profile as the active one for invoice generation.
+            operationId: admin-activate-qris
+            parameters:
+                - name: id
+                  in: path
+                  description: QRIS Profile UUID
+                  required: true
+                  schema:
+                    type: string
+                    description: QRIS Profile UUID
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/StandardResponseBody'
+                default:
+                    description: Error
+                    content:
+                        application/problem+json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorModel'
+    /admin/webhooks:
+        get:
+            tags:
+                - Webhooks
+            summary: List Webhook Endpoints
+            description: Lists registered webhook endpoints.
+            operationId: admin-list-webhooks
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ListWebhooksResponseBody'
+                default:
+                    description: Error
+                    content:
+                        application/problem+json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorModel'
+        post:
+            tags:
+                - Webhooks
+            summary: Register Webhook Endpoint
+            description: Registers a callback URL for payment and invoice status change notifications.
+            operationId: admin-register-webhook
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/RegisterWebhookRequestBody'
+                required: true
+            responses:
+                "201":
+                    description: Created
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/RegisterWebhookResponseBody'
+                default:
+                    description: Error
+                    content:
+                        application/problem+json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorModel'
+    /admin/webhooks/{id}:
+        delete:
+            tags:
+                - Webhooks
+            summary: Delete Webhook Endpoint
+            description: Deletes a registered webhook endpoint.
+            operationId: admin-delete-webhook
+            parameters:
+                - name: id
+                  in: path
+                  description: Webhook Endpoint UUID
+                  required: true
+                  schema:
+                    type: string
+                    description: Webhook Endpoint UUID
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/StandardResponseBody'
+                default:
+                    description: Error
+                    content:
+                        application/problem+json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorModel'
+    /admin/webhooks/deliveries:
+        get:
+            tags:
+                - Webhooks
+            summary: List Webhook Deliveries
+            description: Returns the audit delivery log of webhooks including attempts and errors.
+            operationId: admin-list-webhook-deliveries
+            parameters:
+                - name: limit
+                  in: query
+                  description: Limit
+                  explode: false
+                  schema:
+                    type: integer
+                    description: Limit
+                    format: int64
+                    default: 20
+                - name: offset
+                  in: query
+                  description: Offset
+                  explode: false
+                  schema:
+                    type: integer
+                    description: Offset
+                    format: int64
+                    default: 0
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ListDeliveriesResponseBody'
+                default:
+                    description: Error
+                    content:
+                        application/problem+json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorModel'
+    /api/v1/invoices:
+        post:
+            tags:
+                - Invoices
+            summary: Create Invoice
+            description: Generates an invoice and reserves a unique payment nominal code atomically.
+            operationId: public-create-invoice
+            parameters:
+                - name: Idempotency-Key
+                  in: header
+                  description: Optional idempotency key to prevent double creation
+                  schema:
+                    type: string
+                    description: Optional idempotency key to prevent double creation
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CreateInvoiceRequestBody'
+                required: true
+            responses:
+                "201":
+                    description: Created
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/InvoiceResponseBody'
+                default:
+                    description: Error
+                    content:
+                        application/problem+json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorModel'
+    /api/v1/invoices/{id}:
+        get:
+            tags:
+                - Invoices
+            summary: Get Invoice Detail
+            description: Retrieves invoice details by UUID or invoice number.
+            operationId: public-get-invoice
+            parameters:
+                - name: id
+                  in: path
+                  description: Invoice UUID or Invoice Number
+                  required: true
+                  schema:
+                    type: string
+                    description: Invoice UUID or Invoice Number
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/InvoiceResponseBody'
+                default:
+                    description: Error
+                    content:
+                        application/problem+json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorModel'
+    /api/v1/invoices/{id}/cancel:
+        post:
+            tags:
+                - Invoices
+            summary: Cancel Invoice
+            description: Cancels an active pending invoice and releases its unique code reservation.
+            operationId: public-cancel-invoice
+            parameters:
+                - name: id
+                  in: path
+                  description: Invoice UUID or Invoice Number
+                  required: true
+                  schema:
+                    type: string
+                    description: Invoice UUID or Invoice Number
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/InvoiceResponseBody'
+                default:
+                    description: Error
+                    content:
+                        application/problem+json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorModel'
+    /api/v1/invoices/{id}/status:
+        get:
+            tags:
+                - Invoices
+            summary: Get Invoice Status
+            description: Lightweight status check for polling payment status.
+            operationId: public-get-invoice-status
+            parameters:
+                - name: id
+                  in: path
+                  description: Invoice UUID or Invoice Number
+                  required: true
+                  schema:
+                    type: string
+                    description: Invoice UUID or Invoice Number
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/InvoiceStatusResponseBody'
+                default:
+                    description: Error
+                    content:
+                        application/problem+json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorModel'
+    /api/v1/qris:
+        get:
+            tags:
+                - Public API
+            summary: Get Active QRIS Profile
+            description: Retrieves the currently active QRIS profile for payment displays.
+            operationId: public-get-active-qris
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/QRISResponseBody'
+                default:
+                    description: Error
+                    content:
+                        application/problem+json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorModel'
+    /api/v1/transactions:
+        get:
+            tags:
+                - Public API
+            summary: List Transactions
+            description: Returns invoices / transaction history with pagination.
+            operationId: public-list-transactions
+            parameters:
+                - name: status
+                  in: query
+                  description: 'Filter status: PENDING, PAID, EXPIRED, CANCELLED, LATE_PAYMENT_REVIEW'
+                  explode: false
+                  schema:
+                    type: string
+                    description: 'Filter status: PENDING, PAID, EXPIRED, CANCELLED, LATE_PAYMENT_REVIEW'
+                - name: limit
+                  in: query
+                  description: Number of items per page
+                  explode: false
+                  schema:
+                    type: integer
+                    description: Number of items per page
+                    format: int64
+                    default: 20
+                - name: offset
+                  in: query
+                  description: Offset
+                  explode: false
+                  schema:
+                    type: integer
+                    description: Offset
+                    format: int64
+                    default: 0
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ListInvoicesResponseBody'
+                default:
+                    description: Error
+                    content:
+                        application/problem+json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorModel'
+    /auth/login:
+        post:
+            tags:
+                - Authentication
+            summary: Dashboard Login
+            description: Authenticates admin user and returns a JWT bearer session token.
+            operationId: auth-login
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/LoginRequestBody'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/LoginResponseBody'
+                default:
+                    description: Error
+                    content:
+                        application/problem+json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorModel'
+    /dashboard/summary:
+        get:
+            tags:
+                - Dashboard
+            summary: Dashboard Summary
+            description: Provides real-time metrics and summary data for the SvelteKit dashboard.
+            operationId: dashboard-summary
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/SummaryResponseBody'
+                default:
+                    description: Error
+                    content:
+                        application/problem+json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorModel'
+    /internal/devices/config:
+        get:
+            tags:
+                - Internal Device API
+            summary: Get Device Config
+            description: Returns bank package whitelist and heartbeat parameters for Android app.
+            operationId: device-config
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/DeviceConfigResponseBody'
+                default:
+                    description: Error
+                    content:
+                        application/problem+json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorModel'
+    /internal/devices/heartbeat:
+        post:
+            tags:
+                - Internal Device API
+            summary: Device Heartbeat
+            description: Periodic ping from Android device reporting status and notification permissions.
+            operationId: device-heartbeat
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/HeartbeatRequestBody'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/StandardResponseBody'
+                default:
+                    description: Error
+                    content:
+                        application/problem+json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorModel'
+    /internal/devices/pair:
+        post:
+            tags:
+                - Internal Device API
+            summary: Pair Android Device
+            description: Exchanges pairing code for permanent device token.
+            operationId: device-pair
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/PairDeviceRequestBody'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/PairDeviceResponseBody'
+                default:
+                    description: Error
+                    content:
+                        application/problem+json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorModel'
+    /internal/payment-events:
+        post:
+            tags:
+                - Internal Device API
+            summary: Upload Payment Event
+            description: Receives a detected payment notification event from authenticated Android device.
+            operationId: device-upload-payment-event
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/PaymentEventUploadRequestBody'
+                required: true
+            responses:
+                "202":
+                    description: Accepted
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/PaymentEventResponseBody'
+                default:
+                    description: Error
+                    content:
+                        application/problem+json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorModel'
+components:
+    schemas:
+        APIKey:
+            type: object
+            additionalProperties: false
+            properties:
+                created_at:
+                    type: string
+                    format: date-time
+                id:
+                    type: string
+                is_active:
+                    type: boolean
+                key_prefix:
+                    type: string
+                last_used_at:
+                    type: string
+                    format: date-time
+                name:
+                    type: string
+                scope:
+                    type: string
+                updated_at:
+                    type: string
+                    format: date-time
+            required:
+                - id
+                - name
+                - key_prefix
+                - scope
+                - is_active
+                - created_at
+                - updated_at
+        AndroidDevice:
+            type: object
+            additionalProperties: false
+            properties:
+                app_version:
+                    type: string
+                created_at:
+                    type: string
+                    format: date-time
+                id:
+                    type: string
+                last_seen_at:
+                    type: string
+                    format: date-time
+                name:
+                    type: string
+                notification_access_enabled:
+                    type: boolean
+                platform:
+                    type: string
+                revoked_at:
+                    type: string
+                    format: date-time
+                status:
+                    type: string
+                updated_at:
+                    type: string
+                    format: date-time
+            required:
+                - id
+                - name
+                - platform
+                - app_version
+                - last_seen_at
+                - notification_access_enabled
+                - status
+                - created_at
+                - updated_at
+        CreateAPIKeyRequestBody:
+            type: object
+            additionalProperties: false
+            properties:
+                $schema:
+                    type: string
+                    description: A URL to the JSON Schema for this object.
+                    format: uri
+                    examples:
+                        - https://example.com/schemas/CreateAPIKeyRequestBody.json
+                    readOnly: true
+                name:
+                    type: string
+                    description: Friendly name of key
+                    examples:
+                        - Production Billing System
+                scope:
+                    type: string
+                    description: 'API scope: all, invoices, read'
+                    examples:
+                        - all
+            required:
+                - name
+                - scope
+        CreateAPIKeyResponseBody:
+            type: object
+            additionalProperties: false
+            properties:
+                $schema:
+                    type: string
+                    description: A URL to the JSON Schema for this object.
+                    format: uri
+                    examples:
+                        - https://example.com/schemas/CreateAPIKeyResponseBody.json
+                    readOnly: true
+                data:
+                    $ref: '#/components/schemas/CreatedAPIKey'
+                success:
+                    type: boolean
+            required:
+                - success
+                - data
+        CreateInvoiceRequestBody:
+            type: object
+            additionalProperties: false
+            properties:
+                $schema:
+                    type: string
+                    description: A URL to the JSON Schema for this object.
+                    format: uri
+                    examples:
+                        - https://example.com/schemas/CreateInvoiceRequestBody.json
+                    readOnly: true
+                amount:
+                    type: integer
+                    description: Base nominal in IDR
+                    format: int64
+                    examples:
+                        - 50000
+                description:
+                    type: string
+                    description: Invoice notes
+                    examples:
+                        - 'Payment for Order #12345'
+                expires_in:
+                    type: integer
+                    description: Expiry duration in seconds (default 900)
+                    format: int64
+                    examples:
+                        - 900
+                external_id:
+                    type: string
+                    description: Merchant reference ID
+                    examples:
+                        - ORDER-12345
+            required:
+                - external_id
+                - amount
+                - description
+                - expires_in
+        CreateQRISRequestBody:
+            type: object
+            additionalProperties: false
+            properties:
+                $schema:
+                    type: string
+                    description: A URL to the JSON Schema for this object.
+                    format: uri
+                    examples:
+                        - https://example.com/schemas/CreateQRISRequestBody.json
+                    readOnly: true
+                image_base64:
+                    type: string
+                    description: Base64-encoded QR image file
+                image_ext:
+                    type: string
+                    description: Extension (.png or .jpg)
+                    examples:
+                        - .png
+                merchant_label:
+                    type: string
+                    description: Merchant name shown on QR
+                    examples:
+                        - Toko Maju Jaya
+                name:
+                    type: string
+                    description: Display name
+                    examples:
+                        - BCA Static QRIS
+                nmid:
+                    type: string
+                    description: National Merchant ID
+                    examples:
+                        - ID1020000000000
+                qr_payload:
+                    type: string
+                    description: Raw EMV QR string
+                    examples:
+                        - 00020101021126590014ID.LINKAJA.WWW...
+            required:
+                - name
+                - merchant_label
+                - nmid
+                - qr_payload
+                - image_base64
+                - image_ext
+        CreatedAPIKey:
+            type: object
+            additionalProperties: false
+            properties:
+                api_key:
+                    type: string
+                created_at:
+                    type: string
+                    format: date-time
+                id:
+                    type: string
+                name:
+                    type: string
+                scope:
+                    type: string
+            required:
+                - id
+                - name
+                - api_key
+                - scope
+                - created_at
+        CreatedWebhookEndpoint:
+            type: object
+            additionalProperties: false
+            properties:
+                created_at:
+                    type: string
+                events:
+                    type: string
+                id:
+                    type: string
+                is_active:
+                    type: boolean
+                secret:
+                    type: string
+                updated_at:
+                    type: string
+                url:
+                    type: string
+            required:
+                - id
+                - url
+                - secret
+                - events
+                - is_active
+                - created_at
+                - updated_at
+        DashboardSummary:
+            type: object
+            additionalProperties: false
+            properties:
+                active_devices:
+                    type: integer
+                    format: int64
+                ambiguous_events:
+                    type: integer
+                    format: int64
+                failed_webhooks:
+                    type: integer
+                    format: int64
+                paid_amount_today:
+                    type: integer
+                    format: int64
+                paid_invoices_today:
+                    type: integer
+                    format: int64
+                pending_invoices:
+                    type: integer
+                    format: int64
+                total_amount_today:
+                    type: integer
+                    format: int64
+                total_invoices_today:
+                    type: integer
+                    format: int64
+                unmatched_events:
+                    type: integer
+                    format: int64
+            required:
+                - total_invoices_today
+                - total_amount_today
+                - paid_invoices_today
+                - paid_amount_today
+                - pending_invoices
+                - unmatched_events
+                - ambiguous_events
+                - failed_webhooks
+                - active_devices
+        DataStruct:
+            type: object
+            additionalProperties: false
+            properties:
+                expired_at:
+                    type: string
+                id:
+                    type: string
+                invoice_number:
+                    type: string
+                paid_at:
+                    type: string
+                status:
+                    type: string
+                total_amount:
+                    type: integer
+                    format: int64
+            required:
+                - id
+                - invoice_number
+                - status
+                - total_amount
+                - expired_at
+        DeviceConfig:
+            type: object
+            additionalProperties: false
+            properties:
+                heartbeat_interval_sec:
+                    type: integer
+                    format: int64
+                server_time:
+                    type: string
+                    format: date-time
+                whitelisted_packages:
+                    type: array
+                    items:
+                        type: string
+            required:
+                - whitelisted_packages
+                - heartbeat_interval_sec
+                - server_time
+        DeviceConfigResponseBody:
+            type: object
+            additionalProperties: false
+            properties:
+                $schema:
+                    type: string
+                    description: A URL to the JSON Schema for this object.
+                    format: uri
+                    examples:
+                        - https://example.com/schemas/DeviceConfigResponseBody.json
+                    readOnly: true
+                data:
+                    $ref: '#/components/schemas/DeviceConfig'
+                success:
+                    type: boolean
+            required:
+                - success
+                - data
+        DevicePairingCode:
+            type: object
+            additionalProperties: false
+            properties:
+                code:
+                    type: string
+                created_at:
+                    type: string
+                    format: date-time
+                device_name:
+                    type: string
+                expires_at:
+                    type: string
+                    format: date-time
+                id:
+                    type: string
+                used_at:
+                    type: string
+                    format: date-time
+            required:
+                - id
+                - code
+                - device_name
+                - expires_at
+                - created_at
+        ErrorDetail:
+            type: object
+            additionalProperties: false
+            properties:
+                location:
+                    type: string
+                    description: Where the error occurred, e.g. 'body.items[3].tags' or 'path.thing-id'
+                message:
+                    type: string
+                    description: Error message text
+                value:
+                    description: The value at the given location
+        ErrorModel:
+            type: object
+            additionalProperties: false
+            properties:
+                $schema:
+                    type: string
+                    description: A URL to the JSON Schema for this object.
+                    format: uri
+                    examples:
+                        - https://example.com/schemas/ErrorModel.json
+                    readOnly: true
+                detail:
+                    type: string
+                    description: A human-readable explanation specific to this occurrence of the problem.
+                    examples:
+                        - Property foo is required but is missing.
+                errors:
+                    type: array
+                    description: Optional list of individual error details
+                    items:
+                        $ref: '#/components/schemas/ErrorDetail'
+                instance:
+                    type: string
+                    description: A URI reference that identifies the specific occurrence of the problem.
+                    format: uri
+                    examples:
+                        - https://example.com/error-log/abc123
+                status:
+                    type: integer
+                    description: HTTP status code
+                    format: int64
+                    examples:
+                        - 400
+                title:
+                    type: string
+                    description: A short, human-readable summary of the problem type. This value should not change between occurrences of the error.
+                    examples:
+                        - Bad Request
+                type:
+                    type: string
+                    description: A URI reference to human-readable documentation for the error.
+                    format: uri
+                    default: about:blank
+                    examples:
+                        - https://example.com/errors/example
+        GenPairingCodeRequestBody:
+            type: object
+            additionalProperties: false
+            properties:
+                $schema:
+                    type: string
+                    description: A URL to the JSON Schema for this object.
+                    format: uri
+                    examples:
+                        - https://example.com/schemas/GenPairingCodeRequestBody.json
+                    readOnly: true
+                device_name:
+                    type: string
+                    description: Name of the listener device
+                    examples:
+                        - Samsung Galaxy A15 (Cashier)
+            required:
+                - device_name
+        HeartbeatRequestBody:
+            type: object
+            additionalProperties: false
+            properties:
+                $schema:
+                    type: string
+                    description: A URL to the JSON Schema for this object.
+                    format: uri
+                    examples:
+                        - https://example.com/schemas/HeartbeatRequestBody.json
+                    readOnly: true
+                app_version:
+                    type: string
+                    examples:
+                        - 1.0.0
+                notification_access_enabled:
+                    type: boolean
+                    examples:
+                        - true
+            required:
+                - app_version
+                - notification_access_enabled
+        Invoice:
+            type: object
+            additionalProperties: false
+            properties:
+                base_amount:
+                    type: integer
+                    format: int64
+                created_at:
+                    type: string
+                    format: date-time
+                currency:
+                    type: string
+                description:
+                    type: string
+                expired_at:
+                    type: string
+                    format: date-time
+                external_id:
+                    type: string
+                id:
+                    type: string
+                idempotency_key:
+                    type: string
+                invoice_number:
+                    type: string
+                paid_at:
+                    type: string
+                    format: date-time
+                paid_event_id:
+                    type: string
+                qr_image_url:
+                    type: string
+                qris_profile:
+                    $ref: '#/components/schemas/QRISProfile'
+                qris_profile_id:
+                    type: string
+                status:
+                    type: string
+                total_amount:
+                    type: integer
+                    format: int64
+                unique_code:
+                    type: integer
+                    format: int64
+                updated_at:
+                    type: string
+                    format: date-time
+            required:
+                - id
+                - invoice_number
+                - external_id
+                - qris_profile_id
+                - base_amount
+                - unique_code
+                - total_amount
+                - currency
+                - description
+                - status
+                - qr_image_url
+                - expired_at
+                - created_at
+                - updated_at
+        InvoiceResponseBody:
+            type: object
+            additionalProperties: false
+            properties:
+                $schema:
+                    type: string
+                    description: A URL to the JSON Schema for this object.
+                    format: uri
+                    examples:
+                        - https://example.com/schemas/InvoiceResponseBody.json
+                    readOnly: true
+                data:
+                    $ref: '#/components/schemas/Invoice'
+                success:
+                    type: boolean
+            required:
+                - success
+                - data
+        InvoiceStatusResponseBody:
+            type: object
+            additionalProperties: false
+            properties:
+                $schema:
+                    type: string
+                    description: A URL to the JSON Schema for this object.
+                    format: uri
+                    examples:
+                        - https://example.com/schemas/InvoiceStatusResponseBody.json
+                    readOnly: true
+                data:
+                    $ref: '#/components/schemas/DataStruct'
+                success:
+                    type: boolean
+            required:
+                - success
+                - data
+        ListAPIKeysResponseBody:
+            type: object
+            additionalProperties: false
+            properties:
+                $schema:
+                    type: string
+                    description: A URL to the JSON Schema for this object.
+                    format: uri
+                    examples:
+                        - https://example.com/schemas/ListAPIKeysResponseBody.json
+                    readOnly: true
+                data:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/APIKey'
+                success:
+                    type: boolean
+            required:
+                - success
+                - data
+        ListDeliveriesResponseBody:
+            type: object
+            additionalProperties: false
+            properties:
+                $schema:
+                    type: string
+                    description: A URL to the JSON Schema for this object.
+                    format: uri
+                    examples:
+                        - https://example.com/schemas/ListDeliveriesResponseBody.json
+                    readOnly: true
+                data:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/WebhookDelivery'
+                success:
+                    type: boolean
+                total:
+                    type: integer
+                    format: int64
+            required:
+                - success
+                - data
+                - total
+        ListDevicesResponseBody:
+            type: object
+            additionalProperties: false
+            properties:
+                $schema:
+                    type: string
+                    description: A URL to the JSON Schema for this object.
+                    format: uri
+                    examples:
+                        - https://example.com/schemas/ListDevicesResponseBody.json
+                    readOnly: true
+                data:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/AndroidDevice'
+                success:
+                    type: boolean
+            required:
+                - success
+                - data
+        ListEventsResponseBody:
+            type: object
+            additionalProperties: false
+            properties:
+                $schema:
+                    type: string
+                    description: A URL to the JSON Schema for this object.
+                    format: uri
+                    examples:
+                        - https://example.com/schemas/ListEventsResponseBody.json
+                    readOnly: true
+                data:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/PaymentEvent'
+                success:
+                    type: boolean
+                total:
+                    type: integer
+                    format: int64
+            required:
+                - success
+                - data
+                - total
+        ListInvoicesResponseBody:
+            type: object
+            additionalProperties: false
+            properties:
+                $schema:
+                    type: string
+                    description: A URL to the JSON Schema for this object.
+                    format: uri
+                    examples:
+                        - https://example.com/schemas/ListInvoicesResponseBody.json
+                    readOnly: true
+                data:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/Invoice'
+                success:
+                    type: boolean
+                total:
+                    type: integer
+                    format: int64
+            required:
+                - success
+                - data
+                - total
+        ListQRISResponseBody:
+            type: object
+            additionalProperties: false
+            properties:
+                $schema:
+                    type: string
+                    description: A URL to the JSON Schema for this object.
+                    format: uri
+                    examples:
+                        - https://example.com/schemas/ListQRISResponseBody.json
+                    readOnly: true
+                data:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/QRISProfile'
+                success:
+                    type: boolean
+            required:
+                - success
+                - data
+        ListWebhooksResponseBody:
+            type: object
+            additionalProperties: false
+            properties:
+                $schema:
+                    type: string
+                    description: A URL to the JSON Schema for this object.
+                    format: uri
+                    examples:
+                        - https://example.com/schemas/ListWebhooksResponseBody.json
+                    readOnly: true
+                data:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/WebhookEndpoint'
+                success:
+                    type: boolean
+            required:
+                - success
+                - data
+        LoginRequestBody:
+            type: object
+            additionalProperties: false
+            properties:
+                $schema:
+                    type: string
+                    description: A URL to the JSON Schema for this object.
+                    format: uri
+                    examples:
+                        - https://example.com/schemas/LoginRequestBody.json
+                    readOnly: true
+                email:
+                    type: string
+                    description: Admin account email
+                    examples:
+                        - admin@anuku.local
+                password:
+                    type: string
+                    description: Admin password
+                    examples:
+                        - AdminSecret123!
+            required:
+                - email
+                - password
+        LoginResponseBody:
+            type: object
+            additionalProperties: false
+            properties:
+                $schema:
+                    type: string
+                    description: A URL to the JSON Schema for this object.
+                    format: uri
+                    examples:
+                        - https://example.com/schemas/LoginResponseBody.json
+                    readOnly: true
+                data:
+                    $ref: '#/components/schemas/LoginResult'
+                success:
+                    type: boolean
+            required:
+                - success
+                - data
+        LoginResult:
+            type: object
+            additionalProperties: false
+            properties:
+                expires_at:
+                    type: string
+                    format: date-time
+                token:
+                    type: string
+                user:
+                    $ref: '#/components/schemas/User'
+            required:
+                - token
+                - expires_at
+                - user
+        PairDeviceRequestBody:
+            type: object
+            additionalProperties: false
+            properties:
+                $schema:
+                    type: string
+                    description: A URL to the JSON Schema for this object.
+                    format: uri
+                    examples:
+                        - https://example.com/schemas/PairDeviceRequestBody.json
+                    readOnly: true
+                app_version:
+                    type: string
+                    description: Mobile app version
+                    examples:
+                        - 1.0.0
+                pairing_code:
+                    type: string
+                    description: 6-digit pairing code shown in dashboard
+                    examples:
+                        - "829104"
+                platform:
+                    type: string
+                    description: Device OS platform
+                    examples:
+                        - android
+            required:
+                - pairing_code
+                - platform
+                - app_version
+        PairDeviceResponseBody:
+            type: object
+            additionalProperties: false
+            properties:
+                $schema:
+                    type: string
+                    description: A URL to the JSON Schema for this object.
+                    format: uri
+                    examples:
+                        - https://example.com/schemas/PairDeviceResponseBody.json
+                    readOnly: true
+                data:
+                    $ref: '#/components/schemas/PairResult'
+                success:
+                    type: boolean
+            required:
+                - success
+                - data
+        PairResult:
+            type: object
+            additionalProperties: false
+            properties:
+                device_id:
+                    type: string
+                device_name:
+                    type: string
+                device_token:
+                    type: string
+            required:
+                - device_id
+                - device_name
+                - device_token
+        PairingCodeResponseBody:
+            type: object
+            additionalProperties: false
+            properties:
+                $schema:
+                    type: string
+                    description: A URL to the JSON Schema for this object.
+                    format: uri
+                    examples:
+                        - https://example.com/schemas/PairingCodeResponseBody.json
+                    readOnly: true
+                data:
+                    $ref: '#/components/schemas/DevicePairingCode'
+                success:
+                    type: boolean
+            required:
+                - success
+                - data
+        PaymentEvent:
+            type: object
+            additionalProperties: false
+            properties:
+                amount:
+                    type: integer
+                    format: int64
+                confidence:
+                    type: number
+                    format: double
+                created_at:
+                    type: string
+                    format: date-time
+                currency:
+                    type: string
+                device:
+                    $ref: '#/components/schemas/AndroidDevice'
+                device_event_id:
+                    type: string
+                device_id:
+                    type: string
+                event_type:
+                    type: string
+                id:
+                    type: string
+                occurred_at:
+                    type: string
+                    format: date-time
+                parser_id:
+                    type: string
+                parser_version:
+                    type: string
+                payload_hash:
+                    type: string
+                processing_status:
+                    type: string
+                received_at:
+                    type: string
+                    format: date-time
+                redacted_metadata:
+                    type: string
+                source_package:
+                    type: string
+                transaction_reference:
+                    type: string
+                updated_at:
+                    type: string
+                    format: date-time
+            required:
+                - id
+                - device_id
+                - device_event_id
+                - source_package
+                - event_type
+                - amount
+                - currency
+                - occurred_at
+                - received_at
+                - parser_id
+                - parser_version
+                - confidence
+                - processing_status
+                - payload_hash
+                - created_at
+                - updated_at
+        PaymentEventResponseBody:
+            type: object
+            additionalProperties: false
+            properties:
+                $schema:
+                    type: string
+                    description: A URL to the JSON Schema for this object.
+                    format: uri
+                    examples:
+                        - https://example.com/schemas/PaymentEventResponseBody.json
+                    readOnly: true
+                data:
+                    $ref: '#/components/schemas/PaymentEvent'
+                duplicate:
+                    type: boolean
+                success:
+                    type: boolean
+            required:
+                - success
+                - duplicate
+                - data
+        PaymentEventUploadRequestBody:
+            type: object
+            additionalProperties: false
+            properties:
+                $schema:
+                    type: string
+                    description: A URL to the JSON Schema for this object.
+                    format: uri
+                    examples:
+                        - https://example.com/schemas/PaymentEventUploadRequestBody.json
+                    readOnly: true
+                amount:
+                    type: integer
+                    description: Amount detected in IDR
+                    format: int64
+                    examples:
+                        - 50137
+                confidence:
+                    type: number
+                    description: Parser confidence score
+                    format: double
+                    examples:
+                        - 0.95
+                currency:
+                    type: string
+                    description: Currency
+                    examples:
+                        - IDR
+                event_id:
+                    type: string
+                    description: Local UUID from Android
+                    examples:
+                        - 9c3d4a82-3580-4b2a-a9e1-2fb07849c011
+                event_type:
+                    type: string
+                    description: Event type
+                    examples:
+                        - PAYMENT_IN
+                occurred_at:
+                    type: string
+                    description: Timestamp from notification
+                    format: date-time
+                parser_id:
+                    type: string
+                    description: Identifier of parser
+                    examples:
+                        - bca-mobile-v1
+                parser_version:
+                    type: string
+                    description: Parser version
+                    examples:
+                        - 1.0.0
+                raw_metadata:
+                    description: Sanitized metadata for diagnostics
+                source_package:
+                    type: string
+                    description: Package name of banking app
+                    examples:
+                        - com.bca
+                transaction_reference:
+                    type: string
+                    description: Bank transaction reference
+                    examples:
+                        - TRX987261
+            required:
+                - event_id
+                - source_package
+                - event_type
+                - amount
+                - currency
+                - transaction_reference
+                - occurred_at
+                - parser_id
+                - parser_version
+                - confidence
+        QRISProfile:
+            type: object
+            additionalProperties: false
+            properties:
+                created_at:
+                    type: string
+                    format: date-time
+                id:
+                    type: string
+                image_path:
+                    type: string
+                is_active:
+                    type: boolean
+                merchant_label:
+                    type: string
+                name:
+                    type: string
+                nmid:
+                    type: string
+                qr_payload:
+                    type: string
+                updated_at:
+                    type: string
+                    format: date-time
+            required:
+                - id
+                - name
+                - merchant_label
+                - image_path
+                - is_active
+                - created_at
+                - updated_at
+        QRISResponseBody:
+            type: object
+            additionalProperties: false
+            properties:
+                $schema:
+                    type: string
+                    description: A URL to the JSON Schema for this object.
+                    format: uri
+                    examples:
+                        - https://example.com/schemas/QRISResponseBody.json
+                    readOnly: true
+                data:
+                    $ref: '#/components/schemas/QRISProfile'
+                success:
+                    type: boolean
+            required:
+                - success
+                - data
+        RegisterWebhookRequestBody:
+            type: object
+            additionalProperties: false
+            properties:
+                $schema:
+                    type: string
+                    description: A URL to the JSON Schema for this object.
+                    format: uri
+                    examples:
+                        - https://example.com/schemas/RegisterWebhookRequestBody.json
+                    readOnly: true
+                events:
+                    type: string
+                    description: Events to listen to, or 'all'
+                    examples:
+                        - payment.success,invoice.expired
+                url:
+                    type: string
+                    description: Target webhook callback URL
+                    examples:
+                        - https://myshop.com/api/payment-webhook
+            required:
+                - url
+                - events
+        RegisterWebhookResponseBody:
+            type: object
+            additionalProperties: false
+            properties:
+                $schema:
+                    type: string
+                    description: A URL to the JSON Schema for this object.
+                    format: uri
+                    examples:
+                        - https://example.com/schemas/RegisterWebhookResponseBody.json
+                    readOnly: true
+                data:
+                    $ref: '#/components/schemas/CreatedWebhookEndpoint'
+                secret:
+                    type: string
+                    description: HMAC secret shown only once
+                success:
+                    type: boolean
+            required:
+                - success
+                - data
+                - secret
+        ReviewEventRequestBody:
+            type: object
+            additionalProperties: false
+            properties:
+                $schema:
+                    type: string
+                    description: A URL to the JSON Schema for this object.
+                    format: uri
+                    examples:
+                        - https://example.com/schemas/ReviewEventRequestBody.json
+                    readOnly: true
+                action:
+                    type: string
+                    description: 'Action: CONFIRM or REJECT'
+                    examples:
+                        - CONFIRM
+                invoice_id:
+                    type: string
+                    description: Target Invoice UUID if CONFIRM
+                    examples:
+                        - 6ba7b810-9dad-11d1-80b4-00c04fd430c8
+                notes:
+                    type: string
+                    description: Additional notes
+                reason:
+                    type: string
+                    description: Reason for audit
+                    examples:
+                        - Verified manually against bank mutation
+            required:
+                - action
+                - invoice_id
+                - reason
+                - notes
+        StandardResponseBody:
+            type: object
+            additionalProperties: false
+            properties:
+                $schema:
+                    type: string
+                    description: A URL to the JSON Schema for this object.
+                    format: uri
+                    examples:
+                        - https://example.com/schemas/StandardResponseBody.json
+                    readOnly: true
+                message:
+                    type: string
+                success:
+                    type: boolean
+            required:
+                - success
+                - message
+        SummaryResponseBody:
+            type: object
+            additionalProperties: false
+            properties:
+                $schema:
+                    type: string
+                    description: A URL to the JSON Schema for this object.
+                    format: uri
+                    examples:
+                        - https://example.com/schemas/SummaryResponseBody.json
+                    readOnly: true
+                data:
+                    $ref: '#/components/schemas/DashboardSummary'
+                success:
+                    type: boolean
+            required:
+                - success
+                - data
+        User:
+            type: object
+            additionalProperties: false
+            properties:
+                created_at:
+                    type: string
+                    format: date-time
+                email:
+                    type: string
+                id:
+                    type: string
+                name:
+                    type: string
+                role:
+                    type: string
+                updated_at:
+                    type: string
+                    format: date-time
+            required:
+                - id
+                - email
+                - name
+                - role
+                - created_at
+                - updated_at
+        WebhookDelivery:
+            type: object
+            additionalProperties: false
+            properties:
+                attempt_count:
+                    type: integer
+                    format: int64
+                created_at:
+                    type: string
+                    format: date-time
+                delivered_at:
+                    type: string
+                    format: date-time
+                endpoint:
+                    $ref: '#/components/schemas/WebhookEndpoint'
+                endpoint_id:
+                    type: string
+                event_id:
+                    type: string
+                event_type:
+                    type: string
+                id:
+                    type: string
+                invoice_id:
+                    type: string
+                last_error:
+                    type: string
+                last_http_status:
+                    type: integer
+                    format: int64
+                next_attempt_at:
+                    type: string
+                    format: date-time
+                payload:
+                    type: string
+                status:
+                    type: string
+                updated_at:
+                    type: string
+                    format: date-time
+            required:
+                - id
+                - event_id
+                - event_type
+                - endpoint_id
+                - invoice_id
+                - payload
+                - status
+                - attempt_count
+                - next_attempt_at
+                - created_at
+                - updated_at
+        WebhookEndpoint:
+            type: object
+            additionalProperties: false
+            properties:
+                created_at:
+                    type: string
+                    format: date-time
+                events:
+                    type: string
+                id:
+                    type: string
+                is_active:
+                    type: boolean
+                updated_at:
+                    type: string
+                    format: date-time
+                url:
+                    type: string
+            required:
+                - id
+                - url
+                - events
+                - is_active
+                - created_at
+                - updated_at

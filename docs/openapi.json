@@ -1,0 +1,3029 @@
+{
+  "components": {
+    "schemas": {
+      "APIKey": {
+        "additionalProperties": false,
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "is_active": {
+            "type": "boolean"
+          },
+          "key_prefix": {
+            "type": "string"
+          },
+          "last_used_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "key_prefix",
+          "scope",
+          "is_active",
+          "created_at",
+          "updated_at"
+        ],
+        "type": "object"
+      },
+      "AndroidDevice": {
+        "additionalProperties": false,
+        "properties": {
+          "app_version": {
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "last_seen_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "notification_access_enabled": {
+            "type": "boolean"
+          },
+          "platform": {
+            "type": "string"
+          },
+          "revoked_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "platform",
+          "app_version",
+          "last_seen_at",
+          "notification_access_enabled",
+          "status",
+          "created_at",
+          "updated_at"
+        ],
+        "type": "object"
+      },
+      "CreateAPIKeyRequestBody": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/CreateAPIKeyRequestBody.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "Friendly name of key",
+            "examples": [
+              "Production Billing System"
+            ],
+            "type": "string"
+          },
+          "scope": {
+            "description": "API scope: all, invoices, read",
+            "examples": [
+              "all"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "scope"
+        ],
+        "type": "object"
+      },
+      "CreateAPIKeyResponseBody": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/CreateAPIKeyResponseBody.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/CreatedAPIKey"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data"
+        ],
+        "type": "object"
+      },
+      "CreateInvoiceRequestBody": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/CreateInvoiceRequestBody.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "amount": {
+            "description": "Base nominal in IDR",
+            "examples": [
+              50000
+            ],
+            "format": "int64",
+            "type": "integer"
+          },
+          "description": {
+            "description": "Invoice notes",
+            "examples": [
+              "Payment for Order #12345"
+            ],
+            "type": "string"
+          },
+          "expires_in": {
+            "description": "Expiry duration in seconds (default 900)",
+            "examples": [
+              900
+            ],
+            "format": "int64",
+            "type": "integer"
+          },
+          "external_id": {
+            "description": "Merchant reference ID",
+            "examples": [
+              "ORDER-12345"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "external_id",
+          "amount",
+          "description",
+          "expires_in"
+        ],
+        "type": "object"
+      },
+      "CreateQRISRequestBody": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/CreateQRISRequestBody.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "image_base64": {
+            "description": "Base64-encoded QR image file",
+            "type": "string"
+          },
+          "image_ext": {
+            "description": "Extension (.png or .jpg)",
+            "examples": [
+              ".png"
+            ],
+            "type": "string"
+          },
+          "merchant_label": {
+            "description": "Merchant name shown on QR",
+            "examples": [
+              "Toko Maju Jaya"
+            ],
+            "type": "string"
+          },
+          "name": {
+            "description": "Display name",
+            "examples": [
+              "BCA Static QRIS"
+            ],
+            "type": "string"
+          },
+          "nmid": {
+            "description": "National Merchant ID",
+            "examples": [
+              "ID1020000000000"
+            ],
+            "type": "string"
+          },
+          "qr_payload": {
+            "description": "Raw EMV QR string",
+            "examples": [
+              "00020101021126590014ID.LINKAJA.WWW..."
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "merchant_label",
+          "nmid",
+          "qr_payload",
+          "image_base64",
+          "image_ext"
+        ],
+        "type": "object"
+      },
+      "CreatedAPIKey": {
+        "additionalProperties": false,
+        "properties": {
+          "api_key": {
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "api_key",
+          "scope",
+          "created_at"
+        ],
+        "type": "object"
+      },
+      "CreatedWebhookEndpoint": {
+        "additionalProperties": false,
+        "properties": {
+          "created_at": {
+            "type": "string"
+          },
+          "events": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "is_active": {
+            "type": "boolean"
+          },
+          "secret": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "url",
+          "secret",
+          "events",
+          "is_active",
+          "created_at",
+          "updated_at"
+        ],
+        "type": "object"
+      },
+      "DashboardSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "active_devices": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "ambiguous_events": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "failed_webhooks": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "paid_amount_today": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "paid_invoices_today": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "pending_invoices": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "total_amount_today": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "total_invoices_today": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "unmatched_events": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "total_invoices_today",
+          "total_amount_today",
+          "paid_invoices_today",
+          "paid_amount_today",
+          "pending_invoices",
+          "unmatched_events",
+          "ambiguous_events",
+          "failed_webhooks",
+          "active_devices"
+        ],
+        "type": "object"
+      },
+      "DataStruct": {
+        "additionalProperties": false,
+        "properties": {
+          "expired_at": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "invoice_number": {
+            "type": "string"
+          },
+          "paid_at": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "total_amount": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "invoice_number",
+          "status",
+          "total_amount",
+          "expired_at"
+        ],
+        "type": "object"
+      },
+      "DeviceConfig": {
+        "additionalProperties": false,
+        "properties": {
+          "heartbeat_interval_sec": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "server_time": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "whitelisted_packages": {
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "whitelisted_packages",
+          "heartbeat_interval_sec",
+          "server_time"
+        ],
+        "type": "object"
+      },
+      "DeviceConfigResponseBody": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/DeviceConfigResponseBody.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/DeviceConfig"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data"
+        ],
+        "type": "object"
+      },
+      "DevicePairingCode": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "device_name": {
+            "type": "string"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "used_at": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "code",
+          "device_name",
+          "expires_at",
+          "created_at"
+        ],
+        "type": "object"
+      },
+      "ErrorDetail": {
+        "additionalProperties": false,
+        "properties": {
+          "location": {
+            "description": "Where the error occurred, e.g. 'body.items[3].tags' or 'path.thing-id'",
+            "type": "string"
+          },
+          "message": {
+            "description": "Error message text",
+            "type": "string"
+          },
+          "value": {
+            "description": "The value at the given location"
+          }
+        },
+        "type": "object"
+      },
+      "ErrorModel": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/ErrorModel.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "detail": {
+            "description": "A human-readable explanation specific to this occurrence of the problem.",
+            "examples": [
+              "Property foo is required but is missing."
+            ],
+            "type": "string"
+          },
+          "errors": {
+            "description": "Optional list of individual error details",
+            "items": {
+              "$ref": "#/components/schemas/ErrorDetail"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "instance": {
+            "description": "A URI reference that identifies the specific occurrence of the problem.",
+            "examples": [
+              "https://example.com/error-log/abc123"
+            ],
+            "format": "uri",
+            "type": "string"
+          },
+          "status": {
+            "description": "HTTP status code",
+            "examples": [
+              400
+            ],
+            "format": "int64",
+            "type": "integer"
+          },
+          "title": {
+            "description": "A short, human-readable summary of the problem type. This value should not change between occurrences of the error.",
+            "examples": [
+              "Bad Request"
+            ],
+            "type": "string"
+          },
+          "type": {
+            "default": "about:blank",
+            "description": "A URI reference to human-readable documentation for the error.",
+            "examples": [
+              "https://example.com/errors/example"
+            ],
+            "format": "uri",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "GenPairingCodeRequestBody": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/GenPairingCodeRequestBody.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "device_name": {
+            "description": "Name of the listener device",
+            "examples": [
+              "Samsung Galaxy A15 (Cashier)"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "device_name"
+        ],
+        "type": "object"
+      },
+      "HeartbeatRequestBody": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/HeartbeatRequestBody.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "app_version": {
+            "examples": [
+              "1.0.0"
+            ],
+            "type": "string"
+          },
+          "notification_access_enabled": {
+            "examples": [
+              true
+            ],
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "app_version",
+          "notification_access_enabled"
+        ],
+        "type": "object"
+      },
+      "Invoice": {
+        "additionalProperties": false,
+        "properties": {
+          "base_amount": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "expired_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "external_id": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "idempotency_key": {
+            "type": "string"
+          },
+          "invoice_number": {
+            "type": "string"
+          },
+          "paid_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "paid_event_id": {
+            "type": "string"
+          },
+          "qr_image_url": {
+            "type": "string"
+          },
+          "qris_profile": {
+            "$ref": "#/components/schemas/QRISProfile"
+          },
+          "qris_profile_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "total_amount": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "unique_code": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "invoice_number",
+          "external_id",
+          "qris_profile_id",
+          "base_amount",
+          "unique_code",
+          "total_amount",
+          "currency",
+          "description",
+          "status",
+          "qr_image_url",
+          "expired_at",
+          "created_at",
+          "updated_at"
+        ],
+        "type": "object"
+      },
+      "InvoiceResponseBody": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/InvoiceResponseBody.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Invoice"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data"
+        ],
+        "type": "object"
+      },
+      "InvoiceStatusResponseBody": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/InvoiceStatusResponseBody.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/DataStruct"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data"
+        ],
+        "type": "object"
+      },
+      "ListAPIKeysResponseBody": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/ListAPIKeysResponseBody.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/APIKey"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data"
+        ],
+        "type": "object"
+      },
+      "ListDeliveriesResponseBody": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/ListDeliveriesResponseBody.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/WebhookDelivery"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "total": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "total"
+        ],
+        "type": "object"
+      },
+      "ListDevicesResponseBody": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/ListDevicesResponseBody.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/AndroidDevice"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data"
+        ],
+        "type": "object"
+      },
+      "ListEventsResponseBody": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/ListEventsResponseBody.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/PaymentEvent"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "total": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "total"
+        ],
+        "type": "object"
+      },
+      "ListInvoicesResponseBody": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/ListInvoicesResponseBody.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/Invoice"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "total": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "total"
+        ],
+        "type": "object"
+      },
+      "ListQRISResponseBody": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/ListQRISResponseBody.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/QRISProfile"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data"
+        ],
+        "type": "object"
+      },
+      "ListWebhooksResponseBody": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/ListWebhooksResponseBody.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/WebhookEndpoint"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data"
+        ],
+        "type": "object"
+      },
+      "LoginRequestBody": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/LoginRequestBody.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "email": {
+            "description": "Admin account email",
+            "examples": [
+              "admin@anuku.local"
+            ],
+            "type": "string"
+          },
+          "password": {
+            "description": "Admin password",
+            "examples": [
+              "AdminSecret123!"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ],
+        "type": "object"
+      },
+      "LoginResponseBody": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/LoginResponseBody.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/LoginResult"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data"
+        ],
+        "type": "object"
+      },
+      "LoginResult": {
+        "additionalProperties": false,
+        "properties": {
+          "expires_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "token": {
+            "type": "string"
+          },
+          "user": {
+            "$ref": "#/components/schemas/User"
+          }
+        },
+        "required": [
+          "token",
+          "expires_at",
+          "user"
+        ],
+        "type": "object"
+      },
+      "PairDeviceRequestBody": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/PairDeviceRequestBody.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "app_version": {
+            "description": "Mobile app version",
+            "examples": [
+              "1.0.0"
+            ],
+            "type": "string"
+          },
+          "pairing_code": {
+            "description": "6-digit pairing code shown in dashboard",
+            "examples": [
+              "829104"
+            ],
+            "type": "string"
+          },
+          "platform": {
+            "description": "Device OS platform",
+            "examples": [
+              "android"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "pairing_code",
+          "platform",
+          "app_version"
+        ],
+        "type": "object"
+      },
+      "PairDeviceResponseBody": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/PairDeviceResponseBody.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/PairResult"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data"
+        ],
+        "type": "object"
+      },
+      "PairResult": {
+        "additionalProperties": false,
+        "properties": {
+          "device_id": {
+            "type": "string"
+          },
+          "device_name": {
+            "type": "string"
+          },
+          "device_token": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "device_id",
+          "device_name",
+          "device_token"
+        ],
+        "type": "object"
+      },
+      "PairingCodeResponseBody": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/PairingCodeResponseBody.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/DevicePairingCode"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data"
+        ],
+        "type": "object"
+      },
+      "PaymentEvent": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "confidence": {
+            "format": "double",
+            "type": "number"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "device": {
+            "$ref": "#/components/schemas/AndroidDevice"
+          },
+          "device_event_id": {
+            "type": "string"
+          },
+          "device_id": {
+            "type": "string"
+          },
+          "event_type": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "occurred_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "parser_id": {
+            "type": "string"
+          },
+          "parser_version": {
+            "type": "string"
+          },
+          "payload_hash": {
+            "type": "string"
+          },
+          "processing_status": {
+            "type": "string"
+          },
+          "received_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "redacted_metadata": {
+            "type": "string"
+          },
+          "source_package": {
+            "type": "string"
+          },
+          "transaction_reference": {
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "device_id",
+          "device_event_id",
+          "source_package",
+          "event_type",
+          "amount",
+          "currency",
+          "occurred_at",
+          "received_at",
+          "parser_id",
+          "parser_version",
+          "confidence",
+          "processing_status",
+          "payload_hash",
+          "created_at",
+          "updated_at"
+        ],
+        "type": "object"
+      },
+      "PaymentEventResponseBody": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/PaymentEventResponseBody.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/PaymentEvent"
+          },
+          "duplicate": {
+            "type": "boolean"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "duplicate",
+          "data"
+        ],
+        "type": "object"
+      },
+      "PaymentEventUploadRequestBody": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/PaymentEventUploadRequestBody.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "amount": {
+            "description": "Amount detected in IDR",
+            "examples": [
+              50137
+            ],
+            "format": "int64",
+            "type": "integer"
+          },
+          "confidence": {
+            "description": "Parser confidence score",
+            "examples": [
+              0.95
+            ],
+            "format": "double",
+            "type": "number"
+          },
+          "currency": {
+            "description": "Currency",
+            "examples": [
+              "IDR"
+            ],
+            "type": "string"
+          },
+          "event_id": {
+            "description": "Local UUID from Android",
+            "examples": [
+              "9c3d4a82-3580-4b2a-a9e1-2fb07849c011"
+            ],
+            "type": "string"
+          },
+          "event_type": {
+            "description": "Event type",
+            "examples": [
+              "PAYMENT_IN"
+            ],
+            "type": "string"
+          },
+          "occurred_at": {
+            "description": "Timestamp from notification",
+            "format": "date-time",
+            "type": "string"
+          },
+          "parser_id": {
+            "description": "Identifier of parser",
+            "examples": [
+              "bca-mobile-v1"
+            ],
+            "type": "string"
+          },
+          "parser_version": {
+            "description": "Parser version",
+            "examples": [
+              "1.0.0"
+            ],
+            "type": "string"
+          },
+          "raw_metadata": {
+            "description": "Sanitized metadata for diagnostics"
+          },
+          "source_package": {
+            "description": "Package name of banking app",
+            "examples": [
+              "com.bca"
+            ],
+            "type": "string"
+          },
+          "transaction_reference": {
+            "description": "Bank transaction reference",
+            "examples": [
+              "TRX987261"
+            ],
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "event_id",
+          "source_package",
+          "event_type",
+          "amount",
+          "currency",
+          "transaction_reference",
+          "occurred_at",
+          "parser_id",
+          "parser_version",
+          "confidence"
+        ],
+        "type": "object"
+      },
+      "QRISProfile": {
+        "additionalProperties": false,
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "image_path": {
+            "type": "string"
+          },
+          "is_active": {
+            "type": "boolean"
+          },
+          "merchant_label": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "nmid": {
+            "type": "string"
+          },
+          "qr_payload": {
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "merchant_label",
+          "image_path",
+          "is_active",
+          "created_at",
+          "updated_at"
+        ],
+        "type": "object"
+      },
+      "QRISResponseBody": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/QRISResponseBody.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/QRISProfile"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data"
+        ],
+        "type": "object"
+      },
+      "RegisterWebhookRequestBody": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/RegisterWebhookRequestBody.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "events": {
+            "description": "Events to listen to, or 'all'",
+            "examples": [
+              "payment.success,invoice.expired"
+            ],
+            "type": "string"
+          },
+          "url": {
+            "description": "Target webhook callback URL",
+            "examples": [
+              "https://myshop.com/api/payment-webhook"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "events"
+        ],
+        "type": "object"
+      },
+      "RegisterWebhookResponseBody": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/RegisterWebhookResponseBody.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/CreatedWebhookEndpoint"
+          },
+          "secret": {
+            "description": "HMAC secret shown only once",
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "secret"
+        ],
+        "type": "object"
+      },
+      "ReviewEventRequestBody": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/ReviewEventRequestBody.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "action": {
+            "description": "Action: CONFIRM or REJECT",
+            "examples": [
+              "CONFIRM"
+            ],
+            "type": "string"
+          },
+          "invoice_id": {
+            "description": "Target Invoice UUID if CONFIRM",
+            "examples": [
+              "6ba7b810-9dad-11d1-80b4-00c04fd430c8"
+            ],
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "notes": {
+            "description": "Additional notes",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reason": {
+            "description": "Reason for audit",
+            "examples": [
+              "Verified manually against bank mutation"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "invoice_id",
+          "reason",
+          "notes"
+        ],
+        "type": "object"
+      },
+      "StandardResponseBody": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/StandardResponseBody.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "message"
+        ],
+        "type": "object"
+      },
+      "SummaryResponseBody": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/SummaryResponseBody.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/DashboardSummary"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "data"
+        ],
+        "type": "object"
+      },
+      "User": {
+        "additionalProperties": false,
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "email",
+          "name",
+          "role",
+          "created_at",
+          "updated_at"
+        ],
+        "type": "object"
+      },
+      "WebhookDelivery": {
+        "additionalProperties": false,
+        "properties": {
+          "attempt_count": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "delivered_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "endpoint": {
+            "$ref": "#/components/schemas/WebhookEndpoint"
+          },
+          "endpoint_id": {
+            "type": "string"
+          },
+          "event_id": {
+            "type": "string"
+          },
+          "event_type": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "invoice_id": {
+            "type": "string"
+          },
+          "last_error": {
+            "type": "string"
+          },
+          "last_http_status": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "next_attempt_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "payload": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "event_id",
+          "event_type",
+          "endpoint_id",
+          "invoice_id",
+          "payload",
+          "status",
+          "attempt_count",
+          "next_attempt_at",
+          "created_at",
+          "updated_at"
+        ],
+        "type": "object"
+      },
+      "WebhookEndpoint": {
+        "additionalProperties": false,
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "events": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "is_active": {
+            "type": "boolean"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "url",
+          "events",
+          "is_active",
+          "created_at",
+          "updated_at"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "Automated static QRIS payment reconciliation backend with unique payment nominal allocation, Android notification event ingestion, and webhook callbacks.",
+    "title": "Anuku QRIS Automation API",
+    "version": "0.4.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/admin/api-keys": {
+      "get": {
+        "description": "Returns all generated API keys without raw secrets.",
+        "operationId": "admin-list-api-keys",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListAPIKeysResponseBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "List API Keys",
+        "tags": [
+          "API Keys"
+        ]
+      },
+      "post": {
+        "description": "Generates a new API Key for external client integration.",
+        "operationId": "admin-create-api-key",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAPIKeyRequestBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateAPIKeyResponseBody"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Create API Key",
+        "tags": [
+          "API Keys"
+        ]
+      }
+    },
+    "/admin/api-keys/{id}": {
+      "delete": {
+        "description": "Revokes an API key so it cannot be used anymore.",
+        "operationId": "admin-revoke-api-key",
+        "parameters": [
+          {
+            "description": "API Key UUID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "description": "API Key UUID",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StandardResponseBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Revoke API Key",
+        "tags": [
+          "API Keys"
+        ]
+      }
+    },
+    "/admin/devices": {
+      "get": {
+        "description": "Lists all paired Android listener devices.",
+        "operationId": "admin-list-devices",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListDevicesResponseBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "List Devices",
+        "tags": [
+          "Device Management"
+        ]
+      }
+    },
+    "/admin/devices/pairing-code": {
+      "post": {
+        "description": "Generates a short-lived 6-digit code to pair an Android Notification Listener app.",
+        "operationId": "admin-generate-pairing-code",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenPairingCodeRequestBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PairingCodeResponseBody"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Generate Device Pairing Code",
+        "tags": [
+          "Device Management"
+        ]
+      }
+    },
+    "/admin/devices/{id}/revoke": {
+      "post": {
+        "description": "Revokes a paired device permanently.",
+        "operationId": "admin-revoke-device",
+        "parameters": [
+          {
+            "description": "Device UUID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "description": "Device UUID",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StandardResponseBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Revoke Device",
+        "tags": [
+          "Device Management"
+        ]
+      }
+    },
+    "/admin/events/{id}/review": {
+      "post": {
+        "description": "Manually confirms an unmatched or ambiguous payment event to an invoice, or rejects it.",
+        "operationId": "admin-review-payment-event",
+        "parameters": [
+          {
+            "description": "Payment Event UUID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "description": "Payment Event UUID",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewEventRequestBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StandardResponseBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Review Payment Event",
+        "tags": [
+          "Payment Reconciliation"
+        ]
+      }
+    },
+    "/admin/invoices": {
+      "get": {
+        "description": "Full listing of invoices for administrative dashboard.",
+        "operationId": "admin-list-invoices",
+        "parameters": [
+          {
+            "description": "Filter status: PENDING, PAID, EXPIRED, CANCELLED, LATE_PAYMENT_REVIEW",
+            "explode": false,
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "description": "Filter status: PENDING, PAID, EXPIRED, CANCELLED, LATE_PAYMENT_REVIEW",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Number of items per page",
+            "explode": false,
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "default": 20,
+              "description": "Number of items per page",
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Offset",
+            "explode": false,
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "default": 0,
+              "description": "Offset",
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListInvoicesResponseBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Admin List Invoices",
+        "tags": [
+          "Invoices"
+        ]
+      }
+    },
+    "/admin/payment-events": {
+      "get": {
+        "description": "Lists payment events captured by listeners.",
+        "operationId": "admin-list-payment-events",
+        "parameters": [
+          {
+            "description": "Status: RECEIVED, MATCHED, UNMATCHED, AMBIGUOUS, LATE_PAYMENT_REVIEW, REJECTED, DUPLICATE",
+            "explode": false,
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "description": "Status: RECEIVED, MATCHED, UNMATCHED, AMBIGUOUS, LATE_PAYMENT_REVIEW, REJECTED, DUPLICATE",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Limit",
+            "explode": false,
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "default": 20,
+              "description": "Limit",
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Offset",
+            "explode": false,
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "default": 0,
+              "description": "Offset",
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListEventsResponseBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "List Payment Events",
+        "tags": [
+          "Payment Reconciliation"
+        ]
+      }
+    },
+    "/admin/qris": {
+      "get": {
+        "description": "Retrieves all registered QRIS profiles.",
+        "operationId": "admin-list-qris",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListQRISResponseBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "List QRIS Profiles",
+        "tags": [
+          "QRIS Profile"
+        ]
+      },
+      "post": {
+        "description": "Registers a new static QRIS profile with optional base64 QR image.",
+        "operationId": "admin-create-qris",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateQRISRequestBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QRISResponseBody"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Create QRIS Profile",
+        "tags": [
+          "QRIS Profile"
+        ]
+      }
+    },
+    "/admin/qris/{id}/activate": {
+      "put": {
+        "description": "Sets the specified QRIS profile as the active one for invoice generation.",
+        "operationId": "admin-activate-qris",
+        "parameters": [
+          {
+            "description": "QRIS Profile UUID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "description": "QRIS Profile UUID",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StandardResponseBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Activate QRIS Profile",
+        "tags": [
+          "QRIS Profile"
+        ]
+      }
+    },
+    "/admin/webhooks": {
+      "get": {
+        "description": "Lists registered webhook endpoints.",
+        "operationId": "admin-list-webhooks",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListWebhooksResponseBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "List Webhook Endpoints",
+        "tags": [
+          "Webhooks"
+        ]
+      },
+      "post": {
+        "description": "Registers a callback URL for payment and invoice status change notifications.",
+        "operationId": "admin-register-webhook",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterWebhookRequestBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegisterWebhookResponseBody"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Register Webhook Endpoint",
+        "tags": [
+          "Webhooks"
+        ]
+      }
+    },
+    "/admin/webhooks/deliveries": {
+      "get": {
+        "description": "Returns the audit delivery log of webhooks including attempts and errors.",
+        "operationId": "admin-list-webhook-deliveries",
+        "parameters": [
+          {
+            "description": "Limit",
+            "explode": false,
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "default": 20,
+              "description": "Limit",
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Offset",
+            "explode": false,
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "default": 0,
+              "description": "Offset",
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListDeliveriesResponseBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "List Webhook Deliveries",
+        "tags": [
+          "Webhooks"
+        ]
+      }
+    },
+    "/admin/webhooks/{id}": {
+      "delete": {
+        "description": "Deletes a registered webhook endpoint.",
+        "operationId": "admin-delete-webhook",
+        "parameters": [
+          {
+            "description": "Webhook Endpoint UUID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "description": "Webhook Endpoint UUID",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StandardResponseBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Delete Webhook Endpoint",
+        "tags": [
+          "Webhooks"
+        ]
+      }
+    },
+    "/api/v1/invoices": {
+      "post": {
+        "description": "Generates an invoice and reserves a unique payment nominal code atomically.",
+        "operationId": "public-create-invoice",
+        "parameters": [
+          {
+            "description": "Optional idempotency key to prevent double creation",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "schema": {
+              "description": "Optional idempotency key to prevent double creation",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateInvoiceRequestBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvoiceResponseBody"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Create Invoice",
+        "tags": [
+          "Invoices"
+        ]
+      }
+    },
+    "/api/v1/invoices/{id}": {
+      "get": {
+        "description": "Retrieves invoice details by UUID or invoice number.",
+        "operationId": "public-get-invoice",
+        "parameters": [
+          {
+            "description": "Invoice UUID or Invoice Number",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "description": "Invoice UUID or Invoice Number",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvoiceResponseBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Get Invoice Detail",
+        "tags": [
+          "Invoices"
+        ]
+      }
+    },
+    "/api/v1/invoices/{id}/cancel": {
+      "post": {
+        "description": "Cancels an active pending invoice and releases its unique code reservation.",
+        "operationId": "public-cancel-invoice",
+        "parameters": [
+          {
+            "description": "Invoice UUID or Invoice Number",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "description": "Invoice UUID or Invoice Number",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvoiceResponseBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Cancel Invoice",
+        "tags": [
+          "Invoices"
+        ]
+      }
+    },
+    "/api/v1/invoices/{id}/status": {
+      "get": {
+        "description": "Lightweight status check for polling payment status.",
+        "operationId": "public-get-invoice-status",
+        "parameters": [
+          {
+            "description": "Invoice UUID or Invoice Number",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "description": "Invoice UUID or Invoice Number",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvoiceStatusResponseBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Get Invoice Status",
+        "tags": [
+          "Invoices"
+        ]
+      }
+    },
+    "/api/v1/qris": {
+      "get": {
+        "description": "Retrieves the currently active QRIS profile for payment displays.",
+        "operationId": "public-get-active-qris",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QRISResponseBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Get Active QRIS Profile",
+        "tags": [
+          "Public API"
+        ]
+      }
+    },
+    "/api/v1/transactions": {
+      "get": {
+        "description": "Returns invoices / transaction history with pagination.",
+        "operationId": "public-list-transactions",
+        "parameters": [
+          {
+            "description": "Filter status: PENDING, PAID, EXPIRED, CANCELLED, LATE_PAYMENT_REVIEW",
+            "explode": false,
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "description": "Filter status: PENDING, PAID, EXPIRED, CANCELLED, LATE_PAYMENT_REVIEW",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Number of items per page",
+            "explode": false,
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "default": 20,
+              "description": "Number of items per page",
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Offset",
+            "explode": false,
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "default": 0,
+              "description": "Offset",
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListInvoicesResponseBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "List Transactions",
+        "tags": [
+          "Public API"
+        ]
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "description": "Authenticates admin user and returns a JWT bearer session token.",
+        "operationId": "auth-login",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequestBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginResponseBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Dashboard Login",
+        "tags": [
+          "Authentication"
+        ]
+      }
+    },
+    "/dashboard/summary": {
+      "get": {
+        "description": "Provides real-time metrics and summary data for the SvelteKit dashboard.",
+        "operationId": "dashboard-summary",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SummaryResponseBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Dashboard Summary",
+        "tags": [
+          "Dashboard"
+        ]
+      }
+    },
+    "/internal/devices/config": {
+      "get": {
+        "description": "Returns bank package whitelist and heartbeat parameters for Android app.",
+        "operationId": "device-config",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceConfigResponseBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Get Device Config",
+        "tags": [
+          "Internal Device API"
+        ]
+      }
+    },
+    "/internal/devices/heartbeat": {
+      "post": {
+        "description": "Periodic ping from Android device reporting status and notification permissions.",
+        "operationId": "device-heartbeat",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HeartbeatRequestBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StandardResponseBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Device Heartbeat",
+        "tags": [
+          "Internal Device API"
+        ]
+      }
+    },
+    "/internal/devices/pair": {
+      "post": {
+        "description": "Exchanges pairing code for permanent device token.",
+        "operationId": "device-pair",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PairDeviceRequestBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PairDeviceResponseBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Pair Android Device",
+        "tags": [
+          "Internal Device API"
+        ]
+      }
+    },
+    "/internal/payment-events": {
+      "post": {
+        "description": "Receives a detected payment notification event from authenticated Android device.",
+        "operationId": "device-upload-payment-event",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaymentEventUploadRequestBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentEventResponseBody"
+                }
+              }
+            },
+            "description": "Accepted"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Upload Payment Event",
+        "tags": [
+          "Internal Device API"
+        ]
+      }
+    }
+  }
+}
